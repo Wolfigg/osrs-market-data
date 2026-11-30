@@ -221,16 +221,27 @@
         const capital = document.querySelector("#afk-capital").value, capitalLimit = capital === "all" ? null : Number(capital);
         const budgetLimit = readBudget("#afk-budget");
         const onlyCanDo = document.querySelector("#afk-can-do").checked, levels = saveSkillLevels(), sort = sortNode.value;
-        let rows = methods.filter(m =>
+        const filterableMatches = methods.filter(m =>
           !(search && !`${m.name} ${m.category} ${(m.tags || []).join(" ")}`.toLowerCase().includes(search)) &&
           !(category !== "all" && m.category !== category) && !(members === "f2p" && m.members) && !(members === "members" && !m.members) &&
-          !(profitability === "profitable" && !(Number(m.scenarios?.expectedGpPerHour ?? m.recommended?.gpPerHour) > 0)) &&
           !(level !== "all" && m.afk.classification !== level) && !(type !== "all" && !(m.tags || []).includes(type)) &&
           !(stability !== "all" && m.stability?.state !== stability) && !(sustainability !== "all" && m.sustainability?.state !== sustainability) &&
           !(capitalLimit != null && Number(m.economics?.capitalOneHour) >= capitalLimit) &&
           !(budgetLimit != null && (m.economics?.capitalOneHour == null || Number(m.economics.capitalOneHour) > budgetLimit)) &&
           !(onlyCanDo && !canDoBySkills(m, levels))
         );
+        let rows = filterableMatches.filter(m =>
+          !(profitability === "profitable" && !(Number(m.scenarios?.expectedGpPerHour ?? m.recommended?.gpPerHour) > 0))
+        );
+        const hiddenByProfit = profitability === "profitable" ? filterableMatches.length - rows.length : 0;
+        const allMatchesParams = new URLSearchParams(location.search);
+        if (search) allMatchesParams.set("q", search);
+        else allMatchesParams.delete("q");
+        allMatchesParams.set("profit", "all");
+        const allMatchesHref = `${location.pathname}?${allMatchesParams}`;
+        const hiddenResultsHint = hiddenByProfit > 0
+          ? `<p class="filter-hint">${hiddenByProfit} matching ${hiddenByProfit === 1 ? "method is" : "methods are"} hidden by Profitable only because expected GP/h is non-positive or unavailable. <a class="action-link" href="${esc(allMatchesHref)}">Show all matching methods</a>.</p>`
+          : "";
         const sustainabilityRank = { strong: 7, moderate: 6, watch: 5, constrained: 4, thin: 3, limited: 2, unknown: 1 };
         const val = (m, key) => ({
           recommended: m.scenarios?.expectedGpPerHour ?? m.recommended?.gpPerHour,
@@ -241,7 +252,7 @@
         })[key];
         rows.sort((a, b) => sort === "alphabetical" ? a.name.localeCompare(b.name) : sort === "capital" ? (val(a, sort) ?? Infinity) - (val(b, sort) ?? Infinity) : (val(b, sort) ?? -Infinity) - (val(a, sort) ?? -Infinity));
         document.querySelector("#afk-count").textContent = `${rows.length} method${rows.length === 1 ? "" : "s"}`;
-        list.innerHTML = `<div class="ledger-header afk-grid"><div>Method</div><div class="num">Expected GP/h</div><div class="num">Current GP/h</div><div class="num">Cycle / window</div><div>Capacity / stability</div></div>${rows.length ? rows.map(afkRecord).join("") : `<p class="empty-state">No methods match these filters.</p>`}`;
+        list.innerHTML = `<div class="ledger-header afk-grid"><div>Method</div><div class="num">Expected GP/h</div><div class="num">Current GP/h</div><div class="num">Cycle / window</div><div>Capacity / stability</div></div>${hiddenResultsHint}${rows.length ? rows.map(afkRecord).join("") : `<p class="empty-state">No methods match these filters.</p>`}`;
         syncQuery({ q: search, category, members, profit: profitability, level, type, stability, sustainability, capital, budget: document.querySelector("#afk-budget").value, sort });
         const requested = params.get("method");
         if (requested) list.querySelector(`[data-method-id="${CSS.escape(requested)}"]`)?.setAttribute("open", "");

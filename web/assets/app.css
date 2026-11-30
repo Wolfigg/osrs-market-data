@@ -148,6 +148,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .action-link { display: inline-block; margin-top: 1rem; padding: .62rem .8rem; border: 1px solid var(--gold-soft); color: var(--gold); text-decoration: none; font: 700 .78rem/1.2 var(--mono); }
 .action-link:hover { background: var(--gold); color: #15120b; }
 .empty-state { margin: 0; padding: 2rem; color: var(--muted); }
+.filter-hint { margin: 0 0 1rem; padding: .75rem 1rem; border: 1px solid var(--border); color: var(--muted); font-size: .84rem; }
+.filter-hint .action-link { margin: 0 0 0 .6rem; padding: .35rem .55rem; }
 .method-quick { display: block; }
 .scenario-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: .8rem 0; border: 1px solid var(--line); }
 .scenario-card { padding: .75rem; border-right: 1px solid var(--line); background: rgba(255,255,255,.01); }
