@@ -137,7 +137,7 @@ def test_engorged_bloodwood_method_models_the_full_tradeable_arrow_batch():
 
 def test_shop_hopping_catalogue_records_stock_costs_and_rate_limits():
     methods = load_yaml(Path("config/methods.yaml"))["methods"]
-    assert len([method for method in methods.values() if "shop-hopping" in method["method_types"]]) == 11
+    assert len([method for method in methods.values() if "shop-hopping" in method["method_types"]]) == 12
     mixed = methods["shop_hop_mixed_hide_bases"]
     assert mixed["cycles_per_hour"] * mixed["outputs"][0]["quantity"] == 1485
     assert mixed["shop_purchases"][0]["quantity"] * mixed["shop_purchases"][0]["gp_per_item"] * mixed["cycles_per_hour"] == 18803070
@@ -150,6 +150,7 @@ def test_shop_hopping_catalogue_records_stock_costs_and_rate_limits():
         "shop_hop_bandits_brew_big_heist_lodge": 650,
         "shop_hop_limestone_razmire_builders": 10,
         "shop_hop_spade_vanessa": 3,
+        "shop_hop_sandworm_packs_10_tynan": 94050,
     }
     for method_id, expected in expected_shop_costs.items():
         method = methods[method_id]
@@ -163,6 +164,7 @@ def test_shop_hopping_catalogue_records_stock_costs_and_rate_limits():
         "shop_hop_fortis_jaguar_fur": (1, 0),
         "shop_hop_rune_warhammer_skulgrimen": (1, 0),
         "shop_hop_sandworm_packs_tynan": (1, 1),
+        "shop_hop_sandworm_packs_10_tynan": (10, 10),
         "shop_hop_bone_bolt_packs_nardok": (1, 2),
         "shop_hop_bandits_brew_big_heist_lodge": (1, 0),
         "shop_hop_limestone_razmire_builders": (1, 0),

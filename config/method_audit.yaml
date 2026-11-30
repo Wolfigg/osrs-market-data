@@ -655,6 +655,25 @@ methods:
       hop_only_cycles_per_hour: 514.2857143
     notes: One full-stock Sandworms pack costs 9,000 gp and contains 100 worms. The seven-second per-world ceiling excludes purchase interactions, banking and GE fills; use live output prices and liquidity warnings.
 
+
+  shop_hop_sandworm_packs_10_tynan:
+    status: verified
+    verified_at: "2026-11-30"
+    method_types: [shop-hopping]
+    source: https://oldschool.runescape.wiki/w/Tynan's_Fishing_Supplies
+    checks:
+      stock_per_world_packs: 50
+      pack_size: 100
+      packs_per_cycle: 10
+      normal_pack_price_gp: 9000
+      shop_price_change_per_pack_pct: 1.0
+      shop_cost_gp_per_cycle: 94050
+      average_cost_gp_per_worm: 94.05
+      output_units_per_cycle: 1000
+      estimated_cycle_seconds: 19.6
+      hop_only_cycles_per_hour: 514.2857143
+      modeled_cycles_per_hour: 183.6734694
+    notes: Ten packs cost 94,050 gp at the listed base price and 1% shop price change per pack. Each pack yields 100 sandworms. The full-cycle time counts ten purchases and ten pack openings in addition to the hop and shop access; it remains provisional and excludes travel, banking and GE offer time.
   shop_hop_bone_bolt_packs_nardok:
     status: verified
     verified_at: "2026-11-27"
