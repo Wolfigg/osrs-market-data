@@ -45,6 +45,7 @@ Both rates count the seven-second hop, one shop-open action, pack purchases and 
 - PR #42 CI passed the test and browser-acceptance jobs. The master refresh run `46018065761` completed successfully.
 - The published catalogue was checked on 2026-11-27. It shows Bandit's brew, Limestone from Razmire and Spades; the merged Lunar catalogue includes Recharge Dragonstone jewelry and other spell methods.
 - PR #44 corrected shop-hop throughput to include shop interactions and pack openings; the current rate model remains provisional until an end-to-end loop is measured.
+- PR #48 CI run 242 passed: catalogue test and Chromium/Firefox browser acceptance. The Tynan catalogue now distinguishes one-pack and ten-pack routes; the 19.6-second ten-pack cycle remains provisional.
 
 ## Sources and limitation
 
