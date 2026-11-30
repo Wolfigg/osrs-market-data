@@ -1488,7 +1488,7 @@ methods:
 
   shop_hop_sandworm_packs_tynan:
     enabled: true
-    name: Buy sandworm packs from Tynan
+    name: Buy 1 sandworm pack per world from Tynan
     category: shop_hopping
     inputs: []
     outputs:
@@ -1515,12 +1515,50 @@ methods:
       interval_seconds: 8.8
       interaction_windows_per_hour: 409.0909091
       intensity: moderate
-      description: "One pack yields 100 sandworms. Provisional full-cycle estimate: 7s hop + one shop-open, one pack-purchase and one pack-open action at 0.6s each = 8.8s, about 409.1 cycles/hour. This is unmeasured and excludes travel, banking and GE offer time. Hop-only ceiling: 514.3 cycles/hour."
+      description: "One pack per world retains the 9,000 gp base cost and yields 100 sandworms. Provisional full-cycle estimate: 7s hop + one shop-open, one pack-purchase and one pack-open action at 0.6s each = 8.8s, about 409.1 worlds/hour. This is unmeasured and excludes travel, banking and GE offer time. Hop-only ceiling: 514.3 worlds/hour."
     requirements:
       members: true
       unlocks:
         - Port Piscarilius access
     notes: "A pack costs 9,000 coins at full stock and opens into 100 sandworms, a 90 gp shop cost per worm. The model buys one pack per world to retain the base price; it sells the worms to the GE with live prices and tax. The provisional throughput adds shop access, one pack purchase and one pack-opening action at 0.6 seconds each to the seven-second hop. Travel, banking and GE offer time remain excluded; the rate is not measured."
+    reference: https://oldschool.runescape.wiki/w/Tynan's_Fishing_Supplies
+
+
+  shop_hop_sandworm_packs_10_tynan:
+    enabled: true
+    name: Buy 10 sandworm packs per world from Tynan
+    category: shop_hopping
+    inputs: []
+    outputs:
+      - item_id: 13431
+        quantity: 1000
+    shop_purchases:
+      - item_id: 13431
+        quantity: 1000
+        shop_name: "Tynan's Fishing Supplies (ten sandworm packs)"
+        gp_per_item: 94.05
+    fixed_cost_gp_per_cycle: 0
+    cycles_per_hour: 183.6734694
+    theoretical_cycles_per_hour: 514.2857143
+    planned_hours_per_day: 4
+    method_types: [shop-hopping]
+    shop_hopping_timing:
+      world_hop_seconds: 7
+      game_tick_seconds: 0.6
+      shop_open_actions: 1
+      shop_transaction_actions: 10
+      pack_open_actions: 10
+      estimated_cycle_seconds: 19.6
+    afk:
+      interval_seconds: 19.6
+      interaction_windows_per_hour: 183.6734694
+      intensity: moderate
+      description: "Ten packs yield 1,000 sandworms. Provisional full-cycle estimate: 7s hop + one shop-open, ten pack-purchase and ten pack-opening actions at 0.6s each = 19.6s, about 183.7 worlds/hour (roughly 180). This is unmeasured and excludes travel, banking and GE offer time. Hop-only ceiling: 514.3 worlds/hour."
+    requirements:
+      members: true
+      unlocks:
+        - Port Piscarilius access
+    notes: "Ten packs from a fully stocked Tynan's shop cost 94,050 gp after the shop's 1% price changes per pack, or 94.05 gp per worm on average. The pack output is sold on the GE using live directional prices and seller tax. The provisional throughput counts ten separate pack purchases and ten pack openings after the seven-second hop; travel, banking and GE offer time remain excluded. It is not a measured end-to-end rate, and market flow may limit executable output."
     reference: https://oldschool.runescape.wiki/w/Tynan's_Fishing_Supplies
 
   shop_hop_bone_bolt_packs_nardok:
