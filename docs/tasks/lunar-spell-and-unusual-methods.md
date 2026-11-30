@@ -15,16 +15,24 @@ Add profitable Lunar spell methods that are absent from the catalogue and add sh
 
 - Tan Leather, Spin Flax, Superglass Make, Humidify, and Hunter Kit use verified mechanics, sourced rates, item IDs, requirements and runes.
 - Expected Superglass Make yield is modelled as an average, not a guaranteed integer output.
-- Sandworm and bone bolt shop packs have separate NPC purchase costs, output items and requirements, with provisional cycle estimates that count pack purchases and openings and retain a distinct hop-only ceiling.
+- Sandworm one-pack and ten-pack variants, plus bone bolt shop packs, have separate NPC purchase costs, output items and requirements, with provisional cycle estimates that count pack purchases and openings and retain a distinct hop-only ceiling.
 - Bandit's brew, limestone and spades are added from the live unusual-method list with verified NPC stock, costs and access requirements, plus provisional cycle estimates and a separate hop-only ceiling.
 - Each enabled method has a verified OSRS Wiki audit record.
 - The catalogue is validated, CI passes, and the change is merged to `master`.
 
 ## Shop-hop cycle timing follow-up
 
-The prior model used the seven-second world-hop interval as the full cycle for ten shop-hopping methods. Their configured rate now includes a provisional 0.6-second tick per shop-open action, transaction action, and pack-opening action. Full-stocking Baba Yaga's 250 astral runes uses five Buy-50 transaction actions. The sandworm cycle has one pack opening; the bone-bolt cycle has two. The estimated cycles/hour are derived as `3600 / estimated_cycle_seconds`: 339.6 for Baba Yaga, 409.1 for sandworm packs, 383.0 for bone bolt packs, and 439.0 for the other one-transaction methods. Travel, banking, and GE offer time remain excluded, so these are estimates rather than measured end-to-end rates. The mixed-hide method keeps its guide-based rate.
+The prior model used the seven-second world-hop interval as the full cycle for ten shop-hopping methods. Their configured rate now includes a provisional 0.6-second tick per shop-open action, transaction action, and pack-opening action. Full-stocking Baba Yaga's 250 astral runes uses five Buy-50 transaction actions. Bone-bolt cycles open two packs. Travel, banking, and GE offer time remain excluded, so these are estimates rather than measured end-to-end rates. The mixed-hide method keeps its separate guide-based throughput estimate.
+
+The sandworm entry now explicitly distinguishes two quantities:
+
+- One pack per world: 100 sandworms at 9,000 gp, with an 8.8-second provisional cycle and about 409.1 worlds/hour.
+- Ten packs per world: 1,000 sandworms for 94,050 gp at the 1% shop price change per pack, with a 19.6-second provisional cycle and about 183.7 worlds/hour (roughly 180).
+
+Both rates count the seven-second hop, one shop-open action, pack purchases and pack openings at 0.6 seconds per action. Both exclude travel, banking and GE offer time. These rates remain provisional. The ten-pack mechanical rate would output about 180,000 sandworms/hour, far above recent daily GE volume, so executable GP/hour must remain constrained by the market-capacity model.
 
 - Source for tick length and shop batch sizes: [Game tick](https://oldschool.runescape.wiki/w/Game_tick), [Shop](https://oldschool.runescape.wiki/w/Shop).
+- Sources for pack size and shop price: [Sandworms](https://oldschool.runescape.wiki/w/Sandworms), [Tynan's Fishing Supplies](https://oldschool.runescape.wiki/w/Tynan%27s_Fishing_Supplies).
 - PR #44 merged to `master` as `30ce7d66406c80bc86ab568deb59e1cc820a4d1b`.
 - CI run 227 passed: catalogue test job and Chromium/Firefox browser acceptance.
 
