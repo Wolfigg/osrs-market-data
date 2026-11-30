@@ -391,7 +391,7 @@ methods:
 
   recharge_dragonstone_amulet_glory:
     enabled: true
-    name: Recharge amulets of glory
+    name: "Recharge Dragonstone (Lunar spell): Amulets of glory"
     category: bankstanding/magic
     inputs:
       - item_id: 1704
@@ -428,7 +428,7 @@ methods:
 
   recharge_dragonstone_combat_bracelet:
     enabled: true
-    name: Recharge combat bracelets
+    name: "Recharge Dragonstone (Lunar spell): Combat bracelets"
     category: bankstanding/magic
     inputs:
       - item_id: 11126
@@ -466,7 +466,7 @@ methods:
 
   recharge_dragonstone_skills_necklace:
     enabled: true
-    name: Recharge skills necklaces
+    name: "Recharge Dragonstone (Lunar spell): Skills necklaces"
     category: bankstanding/magic
     inputs:
       - item_id: 11113
