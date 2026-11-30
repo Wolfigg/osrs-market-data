@@ -71,3 +71,5 @@ The provisional rate combines 500 snake weed per hour from a community tick-mani
 ## Recharge Dragonstone search visibility
 
 On 2026-11-30, the live Money Makers page showed the Fountain of Rune routes for a recharge search under its default Profitable only filter. Switching Profitability to All exposed the three Lunar Recharge Dragonstone conversions. Their expected executable GP/h was negative or unavailable at inspection, which caused the filter to hide them. The method titles now include Recharge Dragonstone (Lunar spell), and the page reports matching methods hidden by Profitable only with a link to show all matches. Spell mechanics and profit calculations are unchanged.
+
+- PR #47 CI run 239 passed on code commit `14fdb069900e50357212a8445f7f61003d142d48`: the repository test job and browser acceptance in Chromium and Firefox.
