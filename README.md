@@ -56,7 +56,7 @@ Live mode:
 - refreshes 5m `/timeseries` for method items to estimate execution prices; historical requests are reused within each run
 - rebuilds the public and internal artifacts
 
-The scheduled live workflow uses explicit ten-minute slots (`7,17,27,37,47,57`). GitHub Actions scheduling is best-effort, so the UI derives freshness from the actual `generatedAt` timestamp rather than assuming the cron fired on time.
+The scheduled live workflow uses explicit 30-minute slots (`7,37`). GitHub Actions scheduling is best-effort, so the UI derives freshness from the actual `generatedAt` timestamp rather than assuming the cron fired on time.
 
 ### Short-history mode
 
@@ -297,7 +297,7 @@ export OSRS_MARKET_USER_AGENT="osrs-market-data/0.3 - github.com/Wolfigg/osrs-ma
 The responsibilities are intentionally separated:
 
 - `ci.yml`: Python regression tests plus deterministic Chromium/Firefox browser acceptance on pull requests and pushes
-- `refresh-live.yml`: lightweight `/latest` refresh and Pages deployment at explicit ten-minute schedule slots
+- `refresh-live.yml`: lightweight `/latest` refresh and Pages deployment at explicit 30-minute schedule slots
 - `refresh-history.yml`: hourly short history, six-hour 30D history and daily full/bootstrap refresh
 
 The browser acceptance suite uses a synthetic static dataset. It tests the actual generated HTML/CSS/JS without making live market API calls and covers 360, 390, 768 and desktop widths, filters, URL restoration, local skill storage, details, capital boundaries, unavailable rows and freshness boundaries.
