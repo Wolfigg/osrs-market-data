@@ -45,7 +45,7 @@ data/status.json
 - [x] Cache metadata records source, status, generated time and separate short/long timestamps.
 - [x] Failed time-series fetches retain the previously valid derived window.
 - [x] CI is separate from scheduled market collection.
-- [x] Live workflow uses explicit ten-minute schedule slots (`7,17,27,37,47,57`).
+- [x] Live workflow uses explicit 30-minute schedule slots (`7,37`).
 - [x] Short history is scheduled hourly.
 - [x] Long history is scheduled every six hours.
 - [x] Full/mapping recovery is scheduled daily.
